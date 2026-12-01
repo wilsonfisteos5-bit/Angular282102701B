@@ -8,4 +8,6 @@ export const routes: Routes = [
   { path: 'dashboard3', loadComponent: () => import('./dashboard3/dashboard3').then((component) => component.Dashboard3) },
   { path: 'chat', loadComponent: () => import('./chat/chat').then((component) => component.Chat) },
   { path: 'admin', loadComponent: () => import('./admin/admin').then((component) => component.Admin) },
+  { path: 'mahasiswa', loadComponent: () => import('./mahasiswa/mahasiswa').then((component) => component.Mahasiswa) },
+  { path: 'tables/data', loadComponent: () => import('./mahasiswa/mahasiswa').then((component) => component.Mahasiswa) },
 ];

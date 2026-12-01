@@ -13,31 +13,37 @@
           <nav class="mt-2" aria-label="Main navigation">
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation" tabindex="-1">
-              <li class="nav-item menu-open">
-                <a href="#" class="nav-link active" aria-expanded="true">
+              <li class="nav-item" [class.menu-open]="moduleName() === 'Dashboard' || moduleName() === 'Dashboard2' || moduleName() === 'Dashboard3'">
+                <a href="#" class="nav-link" [class.active]="moduleName() === 'Dashboard' || moduleName() === 'Dashboard2' || moduleName() === 'Dashboard3'" [attr.aria-expanded]="moduleName() === 'Dashboard' || moduleName() === 'Dashboard2' || moduleName() === 'Dashboard3'">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
                     Dashboard
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
                 </a>
-                <ul class="nav nav-treeview" style="display: block;">
+                <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a [routerLink]="['/dashboard']" routerLinkActive="active" class="nav-link {{ moduleName() === 'Dashboard' ? 'active' : '' }}" (click)="closeSidebarOnMobile()">
+                    <a [routerLink]="['/dashboard']" routerLinkActive="active" [class.active]="moduleName() === 'Dashboard'" class="nav-link" (click)="closeSidebarOnMobile()">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v1</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a [routerLink]="['/dashboard2']" routerLinkActive="active" class="nav-link {{ moduleName() === 'Dashboard2' ? 'active' : '' }}" (click)="closeSidebarOnMobile()">
+                    <a [routerLink]="['/dashboard2']" routerLinkActive="active" [class.active]="moduleName() === 'Dashboard2'" class="nav-link" (click)="closeSidebarOnMobile()">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v2</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a [routerLink]="['/dashboard3']" routerLinkActive="active" class="nav-link" (click)="closeSidebarOnMobile()">
+                    <a [routerLink]="['/dashboard3']" routerLinkActive="active" [class.active]="moduleName() === 'Dashboard3'" class="nav-link" (click)="closeSidebarOnMobile()">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Dashboard v3</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a [routerLink]="['/mahasiswa']" routerLinkActive="active" [class.active]="moduleName() === 'Mahasiswa'" class="nav-link" (click)="closeSidebarOnMobile()">
+                      <i class=" bi bi-mortarboard-fill"></i>
+                      <p>Mahasiswa</p>
                     </a>
                   </li>
                 </ul>
@@ -297,8 +303,8 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link" aria-expanded="false">
+              <li class="nav-item" [class.menu-open]="moduleName() === 'Data Tables'">
+                <a href="#" class="nav-link" [class.active]="moduleName() === 'Data Tables'" [attr.aria-expanded]="moduleName() === 'Data Tables'">
                   <i class="nav-icon bi bi-table"></i>
                   <p>
                     Tables
@@ -313,7 +319,7 @@
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="./tables/data.html" class="nav-link">
+                    <a [routerLink]="['/tables/data']" routerLinkActive="active" class="nav-link" (click)="closeSidebarOnMobile()">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Data Tables</p>
                     </a>

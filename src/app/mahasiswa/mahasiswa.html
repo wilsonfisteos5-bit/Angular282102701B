@@ -1,0 +1,138 @@
+<div class="app-wrapper" data-bs-theme="light">
+  <app-sidebar module-name="Mahasiswa"></app-sidebar>
+
+  <div class="app-content-wrapper">
+    <app-header></app-header>
+
+    <main class="app-main" id="main" tabindex="-1">
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+            <div class="col-sm-6">
+              <h1 class="mb-0 fs-3">Mahasiswa</h1>
+            </div>
+            <div class="col-sm-6">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb float-sm-end mb-0">
+                  <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Mahasiswa</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-content">
+        <div class="container-fluid">
+          <button type="button" class="btn btn-primary add-mahasiswa-btn">
+            <span aria-hidden="true">+</span> Tambah
+          </button>
+
+          <div class="card mahasiswa-card">
+            <div class="card-header mahasiswa-card-header">
+              <h2 class="card-title mb-0">Data Mahasiswa</h2>
+            </div>
+
+            <div class="card-body p-0">
+              @if (loading()) {
+                <p class="table-message mb-0" role="status">Memuat data mahasiswa...</p>
+              }
+              @if (loadError(); as error) {
+                <p class="table-message text-danger mb-0" role="alert">{{ error }}</p>
+              }
+              @if (!loading() && !loadError()) {
+                <div class="table-responsive">
+                  <table class="table mb-0 mahasiswa-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" class="row-action"><span class="visually-hidden">Detail</span></th>
+                        <th scope="col">NIM <span class="sort-mark" aria-hidden="true">⌃</span></th>
+                        <th scope="col">Nama</th>
+                        <th scope="col">Jenis Kelamin</th>
+                        <th scope="col">Tempat, Tgl Lahir</th>
+                        <th scope="col">JP</th>
+                        <th scope="col">Alamat</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Tahun Masuk</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (item of visibleMahasiswa(); track item.id) {
+                        <tr>
+                          <td class="row-action">
+                            <button
+                              type="button"
+                              class="btn row-add"
+                              [attr.aria-label]="(expandedRow() === item.id ? 'Sembunyikan detail ' : 'Tampilkan detail ') + item.nama"
+                              [attr.aria-expanded]="expandedRow() === item.id"
+                              [attr.aria-controls]="'mahasiswa-detail-' + item.id"
+                              (click)="toggleDetails(item.id)">
+                              {{ expandedRow() === item.id ? '−' : '+' }}
+                            </button>
+                          </td>
+                          <td>{{ item.nim }}</td>
+                          <td>{{ item.nama }}</td>
+                          <td>
+                            {{ item.jenisKelamin }}
+                            @if (item.jenisKelamin.toLowerCase().includes('perempuan')) {
+                              <span class="gender female" aria-hidden="true">♀</span>
+                            } @else {
+                              <span class="gender male" aria-hidden="true">♂</span>
+                            }
+                          </td>
+                          <td>{{ item.tempatLahir }}, {{ item.tanggalLahir }}</td>
+                          <td>{{ item.jp }}</td>
+                          <td>{{ item.alamat }}</td>
+                          <td>{{ item.statusNikah }}</td>
+                          <td>{{ item.tahunMasuk }}</td>
+                        </tr>
+                        @if (expandedRow() === item.id) {
+                          <tr class="details-row" [id]="'mahasiswa-detail-' + item.id">
+                            <td colspan="9">
+                              <dl class="details-grid mb-0">
+                                <div><dt>Nama</dt><dd>{{ item.nama }}</dd></div>
+                                <div><dt>Jenis Kelamin</dt><dd>{{ item.jenisKelamin }}</dd></div>
+                                <div><dt>Tempat, Tanggal Lahir</dt><dd>{{ item.tempatLahir }}, {{ item.tanggalLahir }}</dd></div>
+                                <div><dt>Program/Jurusan</dt><dd>{{ item.jp }}</dd></div>
+                                <div><dt>Alamat</dt><dd>{{ item.alamat }}</dd></div>
+                                <div><dt>Status</dt><dd>{{ item.statusNikah }}</dd></div>
+                                <div><dt>Tahun Masuk</dt><dd>{{ item.tahunMasuk }}</dd></div>
+                                <div><dt>Data dibuat</dt><dd>{{ item.created }}</dd></div>
+                              </dl>
+                            </td>
+                          </tr>
+                        }
+                      } @empty {
+                        <tr><td class="table-message" colspan="9">Tidak ada data mahasiswa.</td></tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-footer">
+                  <label for="page-size">Tampilkan</label>
+                  <select id="page-size" aria-label="Jumlah data per halaman" [value]="pageSize()" (change)="setPageSize($event)">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                  <span>Halaman {{ currentPage() }} dari {{ pageCount() }}</span>
+                  <nav class="pagination-controls" aria-label="Navigasi halaman tabel">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === 1" (click)="setPage(1)">Pertama</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === 1" (click)="setPage(currentPage() - 1)">Sebelumnya</button>
+                    <button type="button" class="btn btn-sm btn-primary" aria-current="page">{{ currentPage() }}</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === pageCount()" (click)="setPage(currentPage() + 1)">Berikutnya</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === pageCount()" (click)="setPage(pageCount())">Terakhir</button>
+                  </nav>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+</div>

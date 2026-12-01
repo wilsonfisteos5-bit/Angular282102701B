@@ -1,3 +1,7 @@
+.app-header {
+  background-color: #fff !important;
+}
+
 @media (max-width: 575.98px) {
   .app-header .navbar-nav.ms-auto > .nav-item.dropdown > .dropdown-menu.dropdown-menu-lg {
     position: fixed;
