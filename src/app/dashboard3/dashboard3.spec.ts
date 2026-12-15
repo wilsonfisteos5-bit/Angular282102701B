@@ -27,9 +27,9 @@ describe('Dashboard3', () => {
     expect(heading.textContent).toContain('Dashboard v3');
   });
 
-  it('should use the light color scheme', () => {
+  it('should retain the dashboard style hook for theme-specific styling', () => {
     const dashboard = fixture.nativeElement.querySelector('.dashboard3-light') as HTMLElement;
 
-    expect(dashboard.getAttribute('data-bs-theme')).toBe('light');
+    expect(dashboard.classList.contains('dashboard3-light')).toBe(true);
   });
 });

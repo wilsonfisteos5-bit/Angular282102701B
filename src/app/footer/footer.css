@@ -1,0 +1,19 @@
+:host-context(html[data-bs-theme="dark"]) .app-footer {
+  border-top: 1px solid #3d4247;
+  background-color: #212529;
+  color: #dee2e6;
+}
+
+:host-context(html[data-bs-theme="dark"]) .app-footer a {
+  color: #6ea8fe;
+}
+
+:host-context(html[data-bs-theme="light"]) .app-footer {
+  border-top: 1px solid #dee2e6;
+  background-color: #fff;
+  color: #495057;
+}
+
+:host-context(html[data-bs-theme="light"]) .app-footer a {
+  color: #0d6efd;
+}

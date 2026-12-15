@@ -1,8 +1,8 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #1d212a;
-  color: #f2f4f7;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
 }
 
 .admin-shell {
@@ -13,6 +13,78 @@
   width: 100%;
   background: #1d212a;
   overflow: hidden;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell {
+  background: #f4f6f9;
+  color: #212529;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-header,
+:host-context(html[data-bs-theme="light"]) .admin-content-wrapper,
+:host-context(html[data-bs-theme="light"]) .admin-body {
+  background: #f8f9fa;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-brand {
+  background: #e9ecef;
+  color: #212529;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-sidebar {
+  background: #f8f9fa;
+  border-color: #dee2e6;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-header {
+  background: #fff !important;
+  border-bottom: 1px solid #dee2e6 !important;
+  color: #212529 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-header .nav-link,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-header .navbar-nav .nav-link,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-header .brand-text,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-header .navbar-nav a {
+  color: #343a40 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-sidebar,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-sidebar .sidebar-wrapper,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-sidebar .sidebar-menu,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .sidebar {
+  background: #f8f9fa !important;
+  color: #212529 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-main,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .app-content {
+  background: #f4f6f9 !important;
+  color: #212529 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .card,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .info-box:not(.dashboard-summary-box) {
+  background: #fff !important;
+  border-color: #dee2e6 !important;
+  color: #212529 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .info-box-text,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .info-box-number,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .card-title,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .progress-group,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .text-center,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep h1,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .breadcrumb,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .breadcrumb-item a,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .breadcrumb-item.active {
+  color: #212529 !important;
+}
+
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .nav-link.active,
+:host-context(html[data-bs-theme="light"]) .admin-shell ::ng-deep .nav-link:hover {
+  background: #e9ecef !important;
 }
 
 .admin-header {

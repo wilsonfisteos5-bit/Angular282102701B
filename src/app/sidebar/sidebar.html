@@ -1,4 +1,4 @@
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+<aside class="app-sidebar bg-body-secondary shadow">
         <!--begin::Sidebar Search-->
         <div class="sidebar-search" role="search">
           <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
@@ -40,12 +40,6 @@
                       <p>Dashboard v3</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a [routerLink]="['/mahasiswa']" routerLinkActive="active" [class.active]="moduleName() === 'Mahasiswa'" class="nav-link" (click)="closeSidebarOnMobile()">
-                      <i class=" bi bi-mortarboard-fill"></i>
-                      <p>Mahasiswa</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
               <li class="nav-item">
@@ -64,6 +58,18 @@
                 <a href="./generate/theme.html" class="nav-link">
                   <i class="nav-icon bi bi-palette"></i>
                   <p>Theme Generate</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a [routerLink]="['/mahasiswa']" routerLinkActive="active" [class.active]="moduleName() === 'Mahasiswa'" class="nav-link" (click)="closeSidebarOnMobile()">
+                  <i class="nav-icon bi bi-mortarboard-fill"></i>
+                  <p>Mahasiswa</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a [routerLink]="['/forex']" routerLinkActive="active" [class.active]="moduleName() === 'Forex'" class="nav-link" (click)="closeSidebarOnMobile()">
+                  <i class="nav-icon bi bi-cash"></i>
+                  <p>Forex</p>
                 </a>
               </li>
               <li class="nav-item">

@@ -1,0 +1,114 @@
+<div class="app-wrapper">
+  <app-header></app-header>
+  <app-sidebar module-name="Forex"></app-sidebar>
+
+  <main class="app-main" id="main" tabindex="-1">
+    <div class="app-content-header">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <h1 class="mb-0 fs-3">Forex</h1>
+          </div>
+          <div class="col-sm-6">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item">
+                  <a [routerLink]="['/dashboard']" routerLinkActive="router-link-active">Home</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Forex</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 mb-2">
+            <h2 class="date-banner mb-0">Data per tanggal {{ today() }}</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <section class="card card-primary card-outline forex-card" aria-labelledby="forex-table-title">
+              <div class="card-header d-flex flex-wrap align-items-center gap-2">
+                <h2 class="card-title mb-0" id="forex-table-title">Data Kurs Forex</h2>
+                <div class="input-group input-group-sm forex-search">
+                  <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+                  <input
+                    type="search"
+                    id="searchForex"
+                    class="form-control"
+                    placeholder="Cari simbol, mata uang..."
+                    aria-label="Cari data kurs forex"
+                    (input)="searchForex($event)"
+                  />
+                </div>
+              </div>
+              <div class="card-body p-0">
+                @if (loading()) {
+                  <p class="table-message mb-0" role="status">Memuat data kurs forex...</p>
+                }
+                @if (loadError(); as error) {
+                  <p class="table-message text-danger mb-0" role="alert">{{ error }}</p>
+                }
+                @if (!loading() && !loadError()) {
+                <div id="tabulator-forex" class="table-responsive">
+                  <table class="table mb-0 forex-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Simbol</th>
+                        <th scope="col">Nama Mata Uang</th>
+                        <th scope="col" class="text-end">Kurs</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (rate of visibleRates(); track rate.symbol; let index = $index) {
+                        <tr>
+                          <td>{{ (currentPage() - 1) * pageSize() + index + 1 }}</td>
+                          <td><strong>{{ rate.symbol }}</strong></td>
+                          <td>{{ rate.name }}</td>
+                          <td class="text-end">{{ rate.rate }}</td>
+                        </tr>
+                      } @empty {
+                        <tr>
+                          <td class="text-center text-body-secondary py-4" colspan="4">Tidak ada data kurs forex yang cocok.</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-footer">
+                  <span class="me-auto">Total kurs: {{ totalRates() }}</span>
+                  <label for="forex-page-size">Tampilkan</label>
+                  <select id="forex-page-size" aria-label="Jumlah data kurs per halaman" [value]="pageSize()" (change)="setPageSize($event)">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                  </select>
+                  <span>Halaman {{ currentPage() }} dari {{ pageCount() }}</span>
+                  <nav class="pagination-controls" aria-label="Navigasi halaman data kurs">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === 1" (click)="setPage(1)">Pertama</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === 1" (click)="setPage(currentPage() - 1)">Sebelumnya</button>
+                    <button type="button" class="btn btn-sm btn-primary" aria-current="page">{{ currentPage() }}</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === pageCount()" (click)="setPage(currentPage() + 1)">Berikutnya</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="currentPage() === pageCount()" (click)="setPage(pageCount())">Terakhir</button>
+                  </nav>
+                </div>
+                }
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

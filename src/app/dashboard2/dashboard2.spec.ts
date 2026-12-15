@@ -21,9 +21,9 @@ describe('Dashboard2', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should use the light color scheme', () => {
+  it('should retain the dashboard style hook for theme-specific styling', () => {
     const dashboard = fixture.nativeElement.querySelector('.dashboard2-light') as HTMLElement;
 
-    expect(dashboard.getAttribute('data-bs-theme')).toBe('light');
+    expect(dashboard.classList.contains('dashboard2-light')).toBe(true);
   });
 });

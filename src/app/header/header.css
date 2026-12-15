@@ -1,5 +1,70 @@
-.app-header {
-  background-color: #fff !important;
+:host .app-header {
+  box-sizing: border-box;
+  min-height: 58px;
+}
+
+:host .app-header .container-fluid {
+  min-height: 58px;
+}
+
+:host .app-header .navbar-nav {
+  align-items: center;
+}
+
+:host .app-header .navbar-nav .nav-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+:host-context(html[data-bs-theme="dark"]) .app-header {
+  border-bottom: 1px solid #3d4247;
+  background-color: #212529;
+  color: #dee2e6;
+}
+
+:host-context(html[data-bs-theme="dark"]) .app-header .nav-link,
+:host-context(html[data-bs-theme="dark"]) .app-header .navbar-nav a,
+:host-context(html[data-bs-theme="dark"]) .app-header .brand-text {
+  color: #dee2e6;
+}
+
+.navbar-search-control {
+  position: relative;
+}
+
+.navbar-search-control > button {
+  min-width: 40px;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  line-height: 1;
+  padding-block: 0.5rem;
+}
+
+.navbar-search-control > button .bi {
+  display: block;
+  line-height: 1;
+}
+
+.navbar-search-panel {
+  position: absolute;
+  z-index: 1050;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  width: min(280px, calc(100vw - 1rem));
+  padding: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-body-bg);
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 25%);
 }
 
 @media (max-width: 575.98px) {

@@ -24,27 +24,31 @@
           </ul>
           <!--end::Start Navbar Links-->
 
-          <!--begin::Navbar Search-->
-          <form class="navbar-search d-none d-xl-block ms-3" role="search" action="./pages/search-results.html">
-            <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input type="search" id="navbar-search-input" name="q" class="form-control" placeholder="Search…" autocomplete="off">
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
-          </form>
-          <!--end::Navbar Search-->
-
           <!--begin::End Navbar Links-->
           <ul class="navbar-nav ms-auto">
-            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item d-xl-none">
-              <a class="nav-link" href="./pages/search-results.html" aria-label="Search">
+            <li class="nav-item navbar-search-control">
+              <button
+                type="button"
+                class="nav-link"
+                aria-label="Cari mahasiswa"
+                [attr.aria-expanded]="searchOpen()"
+                aria-controls="navbar-search-panel"
+                (click)="toggleSearch()">
                 <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
+              </button>
+              @if (searchOpen()) {
+                <div class="navbar-search-panel" id="navbar-search-panel" role="search">
+                  <label for="navbar-search-input" class="visually-hidden">Cari mahasiswa berdasarkan NIM, nama, atau data lainnya</label>
+                  <input
+                    type="search"
+                    id="navbar-search-input"
+                    class="form-control form-control-sm"
+                    placeholder="Cari mahasiswa..."
+                    [value]="mahasiswaSearch.query()"
+                    (input)="updateSearch($event)">
+                </div>
+              }
             </li>
-            <!--end::Search-->
             <!--begin::Messages Dropdown Menu-->
             <li class="nav-item dropdown">
               <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-label="Messages: 3 unread">
@@ -183,31 +187,35 @@
 
             <!--begin::Color Mode Toggle (#6010)-->
             <li class="nav-item dropdown">
-              <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme" data-bs-toggle="dropdown" aria-expanded="false">
-                <i class="bi bi-sun-fill d-none" data-lte-theme-icon="light"></i>
-                <i class="bi bi-moon-fill" data-lte-theme-icon="dark"></i>
-                <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
+              <a class="nav-link" href="#" id="bd-theme" aria-label="Toggle color scheme" data-bs-toggle="dropdown" aria-expanded="false" (click)="$event.preventDefault()">
+                @if (theme.mode() === 'auto') {
+                  <i class="bi bi-circle-half" aria-hidden="true"></i>
+                } @else if (theme.effectiveTheme() === 'dark') {
+                  <i class="bi bi-moon-fill" aria-hidden="true"></i>
+                } @else {
+                  <i class="bi bi-sun-fill" aria-hidden="true"></i>
+                }
               </a>
               <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme" style="--bs-dropdown-min-width: 8rem">
                 <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+                  <button type="button" class="dropdown-item d-flex align-items-center" [class.active]="theme.mode() === 'light'" [attr.aria-pressed]="theme.mode() === 'light'" (click)="theme.setMode('light')">
                     <i class="bi bi-sun-fill me-2"></i>
                     Light
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                    <i class="bi bi-check-lg ms-auto" [class.d-none]="theme.mode() !== 'light'"></i>
                   </button>
                 </li>
                 <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="dark" aria-pressed="true">
+                  <button type="button" class="dropdown-item d-flex align-items-center" [class.active]="theme.mode() === 'dark'" [attr.aria-pressed]="theme.mode() === 'dark'" (click)="theme.setMode('dark')">
                     <i class="bi bi-moon-fill me-2"></i>
                     Dark
-                    <i class="bi bi-check-lg ms-auto"></i>
+                    <i class="bi bi-check-lg ms-auto" [class.d-none]="theme.mode() !== 'dark'"></i>
                   </button>
                 </li>
                 <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+                  <button type="button" class="dropdown-item d-flex align-items-center" [class.active]="theme.mode() === 'auto'" [attr.aria-pressed]="theme.mode() === 'auto'" (click)="theme.setMode('auto')">
                     <i class="bi bi-circle-half me-2"></i>
                     Auto
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                    <i class="bi bi-check-lg ms-auto" [class.d-none]="theme.mode() !== 'auto'"></i>
                   </button>
                 </li>
               </ul>

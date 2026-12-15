@@ -1,15 +1,20 @@
+.app-wrapper {
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+}
+
 .app-content-header {
-  background: #fff;
-  border-bottom: 1px solid #dee2e6;
+  background: var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
 }
 
 .app-content-header h1 {
-  color: #000;
+  color: var(--bs-body-color);
   font-weight: 700;
 }
 
 .app-content {
-  background: #fff;
+  background: var(--bs-body-bg);
   min-height: 600px;
 }
 
@@ -31,24 +36,66 @@
   line-height: 0;
 }
 
+.tambah-modal-dialog {
+  max-width: 360px;
+}
+
+.tambah-modal-header {
+  padding: 8px 10px;
+  border-bottom: 0;
+  background: #0d6efd;
+  color: #fff;
+}
+
+.tambah-mahasiswa-form .modal-body {
+  padding: 10px 12px 12px;
+}
+
+.tambah-form-field {
+  margin-bottom: 5px;
+}
+
+.tambah-form-field .form-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--bs-body-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.tambah-form-field .form-control,
+.tambah-form-field .form-select {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+}
+
+.tambah-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
 .mahasiswa-card {
-  border: 1px solid #c8cdd2;
+  border: 1px solid var(--bs-border-color);
+  border-top: 2px solid #0d6efd;
   border-radius: 6px;
   box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
-  background: #fff;
+  background: var(--bs-body-bg);
 }
 
 .mahasiswa-card-header {
   min-height: 54px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #bfc5ca;
-  background: #fff;
+  border-bottom: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
   padding: 12px 16px;
 }
 
 .mahasiswa-card-header .card-title {
-  color: #343a40;
+  color: var(--bs-body-color);
   font-size: 1.02rem;
   font-weight: 500;
 }
@@ -56,17 +103,16 @@
 .table-message {
   padding: 18px;
   text-align: center;
+  color: var(--bs-body-color);
 }
 
 .mahasiswa-table {
   width: 100%;
-  color: #343a40;
   font-size: 0.875rem;
 }
 
 .mahasiswa-table thead th {
-  border-bottom: 2px solid #c1c7cd;
-  background: #fff;
+  border-bottom: 2px solid var(--bs-border-color);
   padding: 10px 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -74,17 +120,9 @@
 
 .mahasiswa-table tbody td {
   height: 38px;
-  border-bottom: 1px solid #cbd1d7;
+  border-bottom: 1px solid var(--bs-border-color);
   padding: 8px 12px;
   vertical-align: middle;
-}
-
-.mahasiswa-table tbody tr:not(.details-row):nth-child(even) {
-  background: #e9ecef;
-}
-
-.mahasiswa-table tbody tr:not(.details-row):hover {
-  background: #f8f9fa;
 }
 
 .row-action {
@@ -117,7 +155,7 @@
 
 .details-row td {
   white-space: normal;
-  background: #f4f6f9;
+  background: var(--bs-secondary-bg);
 }
 
 .details-grid {
@@ -129,14 +167,14 @@
 
 .details-grid dt {
   margin-bottom: 4px;
-  color: #5c636a;
+  color: var(--bs-secondary-color);
   font-size: 0.78rem;
   font-weight: 600;
 }
 
 .details-grid dd {
   margin: 0;
-  color: #212529;
+  color: var(--bs-body-color);
   overflow-wrap: anywhere;
 }
 
@@ -146,7 +184,7 @@
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 8px;
-  border-top: 1px solid #dee2e6;
+  border-top: 1px solid var(--bs-border-color);
   padding: 10px 12px;
   color: #6c757d;
   font-size: 0.82rem;
@@ -155,9 +193,10 @@
 .table-footer select {
   min-width: 58px;
   height: 30px;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--bs-border-color);
   border-radius: 3px;
-  background: #fff;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
 }
 
 .pagination-controls {
@@ -167,7 +206,7 @@
 
 .sort-mark {
   float: right;
-  color: #adb5bd;
+  color: var(--bs-secondary-color);
   margin-left: 16px;
   font-size: 0.68rem;
 }

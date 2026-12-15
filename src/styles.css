@@ -61,3 +61,7 @@ app-footer{
 .browser-usage-card .card-footer .nav-link {
   color: #3d8bfd;
 }
+
+html[data-bs-theme='light'] .admin-brand img {
+  filter: brightness(0) invert(1);
+}

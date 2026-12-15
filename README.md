@@ -12,6 +12,30 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+### Forex API proxy
+
+The Forex page calls the local `/api/exchange-rates` proxy. Keep the Open Exchange Rates app ID on the server; do not put it in Angular source code. Start the API proxy and Angular app in separate terminals:
+
+Create a local `.env` file from the example and replace the placeholder with your app ID:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Then start the API proxy:
+
+```bash
+npm run start:api
+```
+
+In a second terminal, start Angular:
+
+```powershell
+npm start
+```
+
+The Angular development server forwards `/api` requests to the local proxy. For production, expose this endpoint through a same-origin backend/reverse proxy and set `OPEN_EXCHANGE_RATES_APP_ID` in the server's secret environment configuration.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:

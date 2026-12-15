@@ -32,6 +32,13 @@ describe('Sidebar', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should show a brand logo for the mahasiswa page', () => {
+    fixture.componentRef.setInput('moduleName', 'Mahasiswa');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.mahasiswa-brand-logo')).not.toBeNull();
+  });
+
   it('should close the sidebar on mobile after selecting a dashboard', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
     document.body.classList.add('sidebar-open');
